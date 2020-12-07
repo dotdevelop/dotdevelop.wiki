@@ -34,62 +34,36 @@ and msbuild reports:-
 Install NuGet package manager, fsharp and gtk-sharp2 (all of which have mono as a dependency)    
     `dnf install nuget fsharp gtk-sharp2`  
    
-
-This **should** be all that is required to build DotDevelop, so, for a 'clean' download from GitHub and
-a build of dotdevelop_oe_8.1.5, run the following script from a convenient directory  
-  
-    #!/bin/sh
-    target=dotdevelop_oe_8.1.5
-    rm -R -f $target
-    git clone -b $target https://github.com/dotdevelop/dotdevelop.git $target
-    cd $target/
-    ./configure --profile=gnome
-    make
-  
-  
-This should build with just 1 error, which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'main' directory run:-  
-  `mono ./build/bin/MonoDevelop.exe --no-redirect` 
-
-
-
-### Fedora setup for dotdevelop_oe_8.2.6
-
-The 8.2.6 branch has **just** been released (Nov 2020), and some additional dependencies are needed in order to build this.  The main change is that the dotnet platform is required as well as the mono platform used for version 8.1.5
+The 8.4.3.12 branch has **just** been released (Dec 2020), and additionally requires the dotnet platform in order to build it.  
  
 Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  If you need to install any other sdks or runtimes, edit the install command to the required version and rerun.
 
 As a check, dotnet --info prints:-  
 
     .NET Core SDK (reflecting any global.json):
-     Version:   3.1.404
-     Commit:    470f6754b3
+     Version:   5.0.100
+     Commit:    5044b93829
 
     Runtime Environment:
-     OS Name:     linuxmint
+     OS Name:     fedora
      OS Version:  20
      OS Platform: Linux
      RID:         linux-x64
-     Base Path:   /usr/share/dotnet/sdk/3.1.404/
+     Base Path:   /usr/share/dotnet/sdk/5.0.100/
 
      Host (useful for support):
-      Version: 3.1.10
-      Commit:  1721e39439
+      Version: 5.0.0
+      Commit:  cf258a14b7
 
     .NET Core SDKs installed:
-      2.1.811 [/usr/share/dotnet/sdk]
-      3.1.404 [/usr/share/dotnet/sdk]
+      5.0.100 [/usr/share/dotnet/sdk]
 
     .NET Core runtimes installed:
-      Microsoft.AspNetCore.All 2.1.23 [/usr/share/dotnet/shared/Microsoft.AspNetCore.All]
-      Microsoft.AspNetCore.App 2.1.23 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.AspNetCore.App 3.1.10 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 2.1.23 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
-      Microsoft.NETCore.App 3.1.10 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
-  
-To install additional .NET Core runtimes or SDKs, see (https://aka.ms/dotnet-download)
+      Microsoft.AspNetCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
 
 
-It should now be possible to build DotDevelop, so, for a 'clean' download from GitHub and a build of dotdevelop_oe_8.2.6, run the following script from a convenient directory  
+It should now be possible to build DotDevelop, so, for a 'clean' download from GitHub and a build of dotdevelop_oe_8.4.3.15, run the following script from a convenient directory  
   
     #!/bin/sh
     target=dotdevelop_oe_8.2.6
@@ -99,4 +73,8 @@ It should now be possible to build DotDevelop, so, for a 'clean' download from G
     ./configure --profile=gnome
     make
 
-*[ However... there are still a few errors. GladeSharp (glade-sharp.dll) can't be found. It isn't supplied with gtk-sharp-2 now, but can be manually added to /usr/lib/mono/gac from monodevelop.  Is there a better/proper way to do this? ]*
+
+This should build with just 1 error, which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'main' directory run:-  
+  `mono ./build/bin/MonoDevelop.exe --no-redirect`
+ 
+
