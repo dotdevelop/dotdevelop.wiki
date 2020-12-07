@@ -24,11 +24,8 @@ Also nuget and gtk-sharp-2...
 FSharp is needed, but is now only available from the Archlinux AUR (https://aur.archlinux.org/packages/fsharp-mono-bin).  
 Edit the 'msbuild-stable' dependency in PKGBUILD to 'msbuild' and install in the usual way  
   `sudo pacman -U fsharp-mono-bin-4.5.0-1-any.pkg.tar.zst`
-   
-These packages are sufficient to build dotdevelop 8.1.5 (using just the mono platform).   Although there is 1 error, this does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'dotdevelop' directory run:-  
-  `mono ./main/build/bin/MonoDevelop.exe --no-redirect` 
 
-However, the latest dotdevelop version (8.2.6) build process now requires __dotnet__ to be installed.  Packages for dotnet are available in the AUR (https://aur.archlinux.org/packages/dotnet-host-bin) and are derived from the Microsoft releases.   
+The latest dotdevelop version (8.4.3.12) build process now requires __dotnet__ to be installed.  Packages for dotnet are available in the AUR (https://aur.archlinux.org/packages/dotnet-host-bin) and are derived from the Microsoft releases.   
 For dotnet to work you need to EXPLICITLY install:-  
 
     * ONE dotnet-host - highest version possible (Currently 5.0)  
@@ -48,7 +45,7 @@ Install dotnet-host with
 and install runtime(s) and sdk(s) in the same way. 
 
 Check:- 
-  `dotnet --info`  
+  `$dotnet --info`  
   
     .NET Core SDK (reflecting any global.json):
      Version:   5.0.100
@@ -71,17 +68,18 @@ Check:-
     .NET Core runtimes installed:
       Microsoft.NETCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]  
   
-  To install additional .NET runtimes or SDKs:
-    https://aka.ms/dotnet-download
   
-It should now be possible to build DotDevelop, so, for a 'clean' download from GitHub and a build of dotdevelop_oe_8.2.6, run the following script from a convenient directory  
+It should now be possible to build DotDevelop, so, for a 'clean' download from GitHub and a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient directory  
   
     #!/bin/sh
-    target=dotdevelop_oe_8.2.6
+    target=dotdevelop_oe_8.4.3.12
     rm -R -f $target
     git clone -b $target https://github.com/dotdevelop/dotdevelop.git $target
     cd $target/
     ./configure --profile=gnome
     make
 
-*[ However... there are still a few errors. GladeSharp (glade-sharp.dll) can't be found. It isn't supplied with gtk-sharp-2 now, but can be manually added to /usr/lib/mono/gac from monodevelop.  Is there a better/proper way to do this? ]*
+   
+This builds with just 1 error (in LibGit2Sharp), but this does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'dotdevelop' directory run:-  
+  `mono ./main/build/bin/MonoDevelop.exe --no-redirect` 
+
