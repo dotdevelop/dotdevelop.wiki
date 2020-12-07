@@ -21,7 +21,7 @@ Note that if your distro has sufficiently up-to-date Gtk# or Mono.Addins package
 
 After getting the source code from [GitHub](http://github.com/mono/monodevelop), run the following code in the root directory:
 
-    ./configure
+    ./configure --profile=gnome
 
 It may fail because of missing dependencies; install them, and re-run the command.
 

@@ -130,7 +130,7 @@ Type | Description
 <sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**ConsoleProgressMonitor** | A progress monitor which logs output to the standard output.
 <sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**SynchronizedProgressMonitor** | A progress monitor that wraps another progress monitor and makes it thread safe.
 <sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AggregatedProgressMonitor** | This class can be used to aggregate several progress monitor in a single one. For example, you can use it to show the progress in several monitors at the same time, such as a log window and the status bar. You would create an AggregatedProgressMonitor instance, and then you would register the other monitors on it. Then you would provide the aggregated monitor to the method running the operation.
-<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AsyncOperation | An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.
+<sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AsyncOperation** | An implementation of IAsyncOperation. You can use it when implementing your own progress monitor.
 <sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**LogTextWriter** | This TextWriter subclass allow chaining several text writers. All text written to the writter will be replicated to all chained writters.
 <sub>MonoDevelop.Core.ProgressMonitoring</sub><br>**AggregatedOperationMonitor** | This class can be used to synchronize asynchronous operations. For example, when implementing a method which takes an IProgressMonitor as parameter and which needs to internally execute an asynchronous operation and wait for it to complete. You would do something like this:  
 ``` csharp
@@ -244,7 +244,7 @@ Type | Description
 <sub>MonoDevelop.Components</sub><br>**DataGrid**                   | A simple data grid (used for example to display database query results).
 <sub>MonoDevelop.Components.Chart</sub><br>**BasicChart**           | A simple chart.
 <sub>MonoDevelop.Components.PropertyGrid</sub><br>**PropertyGrid**  | A property grid which can automatically show and allows editing the properties of an object (based on System.ComponentModel).
-<sub>MonoDevelop.Ide.Gui.Components*</span> **ExtensibleTreeView** | A tree view whose behavior can be customized and extended by add-ins.
+<sub>MonoDevelop.Ide.Gui.Components</sub> **ExtensibleTreeView** | A tree view whose behavior can be customized and extended by add-ins.
 
 Project Model Services
 ----------------------
