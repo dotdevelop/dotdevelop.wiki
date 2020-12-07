@@ -46,7 +46,7 @@ Install dotnet-host with
 and install runtime(s) and sdk(s) in the same way. 
 
 Check:-   
-  `$dotnet --info`  
+  `$dotnet --info` 
   
     .NET Core SDK (reflecting any global.json):
      Version:   5.0.100
