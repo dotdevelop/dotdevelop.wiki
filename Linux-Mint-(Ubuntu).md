@@ -41,7 +41,6 @@ Install NuGet package manager, fsharp and gtk-sharp2 (all of which have mono as 
    
 The 8.4.3.12 branch has **just** been released (Dec 2020), and additionally requires the dotnet platform in order to build  
 Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  If you need to install any other sdks or runtimes, edit the install command to the required version and rerun.  
-
 As a check, dotnet --info prints:-  
     
     .NET SDK (reflecting any global.json):
@@ -68,6 +67,7 @@ As a check, dotnet --info prints:-
 
 This **should** be all that is required to build DotDevelop, so, for a 'clean' download from GitHub and
 a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient directory  
+
     #!/bin/sh
     target=dotdevelop_oe_8.4.3.12
     rm -R -f $target
@@ -76,8 +76,7 @@ a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient di
     ./configure --profile=gnome
     make
 
-This builds with just 1 error (in LibGit2Sharp) which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  
-From the 'main' directory run:-  
-  `mono ./build/bin/MonoDevelop.exe --no-redirect`
+This builds with just 1 error (in LibGit2Sharp) which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced. From the 'main' directory run:-  
+    `mono ./build/bin/MonoDevelop.exe --no-redirect`
 
 
