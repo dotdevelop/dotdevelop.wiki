@@ -32,6 +32,7 @@ For dotnet to work you need to EXPLICITLY install:-
     * ANY NUMBER of dotnet-runtimes (and their sdks afterwards if you want to build as well)  
 
 AUR maintainer's note:-  If you keep this install order in mind and you don't rely on pacman to resolve your dependencies you will be fine.  
+  
 Installation from the AUR is done in the standard way, eg  
     git clone https://aur.archlinux.org/dotnet-core-bin.git
     cd dotnet-core-bin
@@ -44,7 +45,7 @@ Install dotnet-host with
 
 and install runtime(s) and sdk(s) in the same way. 
 
-Check:- 
+Check:-   
   `$dotnet --info`  
   
     .NET Core SDK (reflecting any global.json):
