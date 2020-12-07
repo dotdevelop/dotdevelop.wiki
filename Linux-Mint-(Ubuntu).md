@@ -39,65 +39,46 @@ and msbuild reports:-
 Install NuGet package manager, fsharp and gtk-sharp2 (all of which have mono as a dependency)    
     `sudo apt-get install nuget fsharp gtk-sharp2`  
    
-
-This **should** be all that is required to build DotDevelop, so, for a 'clean' download from GitHub and
-a build of dotdevelop_oe_8.1.5, run the following script from a convenient directory  
-  
-    #!/bin/sh
-    target=dotdevelop_oe_8.1.5
-    rm -R -f $target
-    git clone -b $target https://github.com/dotdevelop/dotdevelop.git $target
-    cd $target/
-    ./configure --profile=gnome
-    make
-
-*Some questions...*  
-*[building with the packages installed so far results in a number of errors. It seems that fsharpbinding is looking for imported project "/usr/lib/mono/xbuild/Microsoft/VisualStudio/v16.0/FSharp/Microsoft.FSharp.Targets" which is not found.  Is fsharpbinding using the outdated xbuild rather than msbuild?   { Could this be easily fixed? }  
-One quick solution is to install monodevelop 7.8.4 from (https://www.monodevelop.com/download), which (like the mono-project) has a debian/ubuntu package for monodevelop (the last version that could be built before MonoDevelop was abandoned).   This has the xbuild package as one of its components, and this allows the dotdevelop build to continue with only 1 error.    
-Also, glade-sharp2 is needed for building stetic, but is NOT installed with any of the mono-project packages. Installing monodevelop also seems to fix this issue, which then allows dotdevelop to build Gtk# GUI projects]*  
-  
-  
-Although there is 1 error, this does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'main' directory run:-  
-  ` mono ./build/bin/MonoDevelop.exe --no-redirect` 
-
-
-### Mint setup for dotdevelop_oe_8.2.6
-
-The 8.2.6 branch has **just** been released (Nov 2020), and some additional dependencies are needed in order to build this.  The main change is that the dotnet platform is required as well as the mono platform used for version 8.1.5
- 
+The 8.4.3.12 branch has **just** been released (Dec 2020), and additionally requires the dotnet platform in order to build  
 Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  If you need to install any other sdks or runtimes, edit the install command to the required version and rerun.  
 
 As a check, dotnet --info prints:-  
-
-    .NET Core SDK (reflecting any global.json):
-     Version:   3.1.404
-     Commit:    470f6754b3
+    
+    .NET SDK (reflecting any global.json):
+     Version:   5.0.100
+     Commit:    5044b93829
 
     Runtime Environment:
      OS Name:     linuxmint
      OS Version:  20
      OS Platform: Linux
      RID:         linux-x64
-     Base Path:   /usr/share/dotnet/sdk/3.1.404/
+     Base Path:   /usr/share/dotnet/sdk/5.0.100/
 
-     Host (useful for support):
-      Version: 3.1.10
-      Commit:  1721e39439
+    Host (useful for support):
+      Version: 5.0.0
+      Commit:  cf258a14b7
 
-    .NET Core SDKs installed:
-      2.1.811 [/usr/share/dotnet/sdk]
-      3.1.404 [/usr/share/dotnet/sdk]
+    .NET SDKs installed:
+      5.0.100 [/usr/share/dotnet/sdk]
 
-    .NET Core runtimes installed:
-      Microsoft.AspNetCore.All 2.1.23 [/usr/share/dotnet/shared/Microsoft.AspNetCore.All]
-      Microsoft.AspNetCore.App 2.1.23 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.AspNetCore.App 3.1.10 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 2.1.23 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
-      Microsoft.NETCore.App 3.1.10 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+    .NET runtimes installed:
+      Microsoft.AspNetCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+
+This **should** be all that is required to build DotDevelop, so, for a 'clean' download from GitHub and
+a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient directory  
   
-To install additional .NET Core runtimes or SDKs, see (https://aka.ms/dotnet-download)
+    #!/bin/sh
+    target=dotdevelop_oe_8.4.3.12
+    rm -R -f $target
+    git clone -b $target https://github.com/dotdevelop/dotdevelop.git $target
+    cd $target/
+    ./configure --profile=gnome
+    make
 
-*Some more questions...*  
-*[msbuild is no longer installed as a separate package with dotnet, but instead is called with 'dotnet msbuild', which reports    
-    Microsoft (R) Build Engine version 16.7.0+7fb82e5b2 for .NET  
- The dotdevelop 'make' files do not use this, instead relying on the version of msbuild installed with the mono-project system. Is this something that will need to change in the longer term?]*  
+This builds with just 1 error (in LibGit2Sharp) which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  
+From the 'main' directory run:-
+  `mono ./build/bin/MonoDevelop.exe --no-redirect`
+
+
