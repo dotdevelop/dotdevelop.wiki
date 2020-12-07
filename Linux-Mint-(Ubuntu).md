@@ -68,7 +68,6 @@ As a check, dotnet --info prints:-
 
 This **should** be all that is required to build DotDevelop, so, for a 'clean' download from GitHub and
 a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient directory  
-  
     #!/bin/sh
     target=dotdevelop_oe_8.4.3.12
     rm -R -f $target
@@ -78,7 +77,7 @@ a build of dotdevelop_oe_8.4.3.12, run the following script from a convenient di
     make
 
 This builds with just 1 error (in LibGit2Sharp) which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  
-From the 'main' directory run:-
+From the 'main' directory run:-  
   `mono ./build/bin/MonoDevelop.exe --no-redirect`
 
 
