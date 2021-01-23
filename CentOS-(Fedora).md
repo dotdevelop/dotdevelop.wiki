@@ -1,8 +1,6 @@
-CentOS and Fedora are both derived from RedHat, and use the rpm type of package management.  Both are supported by the MonoProject and by dotnet directly.  A Fedora version is used here, with the 'dnf' package manager.
+CentOS and Fedora are both derived from RedHat, and use the rpm type of package management.  Both are supported by the MonoProject and by dotnet directly.  A Fedora version (fedora 33) is used here, with the 'dnf' package manager.
 
-Download **Fedora-Workstation-Live-x86_64-33-1.2** from (https://getfedora.org/en/workstation/download/).  This is a live version which can then be used to install manjaro to the VM hard drive.
-
-Upgrade all packages to include updates since the iso  
+It's stating the obvious - but update all system packages before installing additional software  
   `sudo dnf update`
 
 Next, install the Development Tools package group  
@@ -12,9 +10,9 @@ Also install cmake
   `sudo dnf install cmake`  
   
 ### Install mono ###    
-The stable release does not yet (Nov 2020) contain msbuild and Roslyn, so the preview-focal repo is needed  
+The stable release does not (yet) contain msbuild and Roslyn, so the preview-focal repo is needed  
 Go to the mono project preview download website (https://www.mono-project.com/download/preview)  
-Follow the instructions given there __from a root shell__ (repeated here, but always check the original!)
+Follow the instructions given there __from a root shell__ (repeated here, but check for any changes)
 
     rpm --import "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF"  
     su -c 'curl https://download.mono-project.com/repo/centos8-preview.repo | tee /etc/yum.repos.d/mono-centos8-preview.repo'  
@@ -31,50 +29,55 @@ and msbuild reports:-
     Microsoft (R) Build Engine version 16.6.0 for Mono  
     Copyright (C) Microsoft Corporation. All rights reserved  
     
-Install NuGet package manager, fsharp and gtk-sharp2 (all of which have mono as a dependency)    
-    `dnf install nuget fsharp gtk-sharp2`  
+Install NuGet package manager, fsharp,gtk-sharp2 and libglade2-devel (all of which have mono as a dependency)    
+    `dnf install nuget fsharp gtk-sharp2 libglade2-devel`  
    
-The 8.4.3.12 branch has **just** been released (Dec 2020), and additionally requires the dotnet platform in order to build it.  
+The dotdevelop `main` branch is the current working branch, and requires the dotnet platform in order to build it.  
  
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  If you need to install any other sdks or runtimes, edit the install command to the required version and rerun.
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Jan 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version.  Edit the command line to version 3.1 before running the final install command:-  
+   `sudo dnf install dotnet-sdk-3.1`  
 
 As a check, dotnet --info prints:-  
 
     .NET Core SDK (reflecting any global.json):
-     Version:   5.0.100
-     Commit:    5044b93829
+     Version:   3.1.405
+     Commit:    3fae16e62e
 
     Runtime Environment:
      OS Name:     fedora
-     OS Version:  20
+     OS Version:  33
      OS Platform: Linux
-     RID:         linux-x64
-     Base Path:   /usr/share/dotnet/sdk/5.0.100/
+     RID:         fedora.33-x64
+     Base Path:   /usr/share/dotnet/sdk/3.1.405/
 
-     Host (useful for support):
-      Version: 5.0.0
-      Commit:  cf258a14b7
+    Host (useful for support):
+      Version: 3.1.11
+      Commit:  f5eceb8105
 
     .NET Core SDKs installed:
-      5.0.100 [/usr/share/dotnet/sdk]
+      3.1.405 [/usr/share/dotnet/sdk]
 
     .NET Core runtimes installed:
-      Microsoft.AspNetCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 5.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.AspNetCore.App 3.1.11 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 3.1.11 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
 
+    To install additional .NET Core runtimes or SDKs:
+      https://aka.ms/dotnet-download
 
-It should now be possible to build DotDevelop, so, for a 'clean' download from GitHub and a build of dotdevelop_oe_8.4.3.15, run the following script from a convenient directory  
+It **should** now be possible to build DotDevelop, so, for a 'clean' download and build of the `main` branch from GitHub, run the following script from a convenient directory  
   
     #!/bin/sh
-    target=dotdevelop_oe_8.2.6
+    target=dotdevelop
     rm -R -f $target
-    git clone -b $target https://github.com/dotdevelop/dotdevelop.git $target
+    git clone -b main https://github.com/dotdevelop/dotdevelop.git $target
     cd $target/
     ./configure --profile=gnome
     make
 
+This should build with no errors, and dotdevelop can be run from the MonoDevelop.exe binary that is produced.  
+  
+    cd dotdevelop/main   
+    mono ./build/bin/MonoDevelop.exe --no-redirect  
 
-This should build with just 1 error, which does not prevent dotdevelop being run from the MonoDevelop.exe binary that is produced.  From the 'main' directory run:-  
-  `mono ./build/bin/MonoDevelop.exe --no-redirect`
  
 
