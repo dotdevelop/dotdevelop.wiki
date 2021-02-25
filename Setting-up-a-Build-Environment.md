@@ -1,12 +1,30 @@
-### Installing an operating system
-Building DotDevelop (DD) first of all requires an operating system with the necessary packages for compiling the languages in which DD is written, then the appropriate Mono and .Net infrastructure in which these operate.  Currently .Net is changing very rapidly as the various .Net Frameworks converge to a common .Net 5 (released in Preview Nov 2020).  The purpose of this guide is to describe how to set up a small range of popular Linux OS distributions and install the necessary software environment to be able to compile the current DotDevelop source code, initially using the open source Mono platform. 
+### Building dotdevelop on Linux systems
+These notes describe, for a small range of popular Linux OS distributions, the software environment required to build the current dotdevelop source code.  The same basic infrastructure is required on all of them, but the distributions differ in minor ways as to how this is set up.
 
-The Linux distributions to be covered are:-  
+
+The distributions to be covered are:-  
 1.   Ubuntu/Debian  (APT package manager)
-2.   Arch linux   (pacman package manager)
-3.   CentOS/RHEL  (DNF package manager)
+2.   CentOS/RHEL  (Yum/dnf package manager)
+3.   Arch linux   (pacman package manager)
 
-The mono-project (https://www.mono-project.com/download) has prebuilt packages for Mono for all the above platforms (except for Arch, which has user-built packages in the AUR https://aur.archlinux.org which are, in general, derived from the debian ones above).  Setting up is straightforward, but there are a number of differences which make a separate page for each distro worthwhile.  The following have been tested in virtual machines using both VMware and VirtualBox.
+Starting from a 'clean' minimal installation of each distribution, the additional software required is:-
+
+**Development Tools**  
+These are the basic `make`,`gcc`,`autotools`,etc packages required for compiling and building software.
+They are generally bundled as a group:-  `build-essential` on ubuntu, `Development-Tools` on CentOS, and `base-devel` on Arch.  
+  
+    
+**Mono and MSBuild**  
+The mono-project (www.mono-project.com/download/stable) has prebuilt packages for Mono for the first two platforms, whereas Arch has packages for `mono` and `mono-msbuild-sdk-resolver` in its official (extra) repositories.  
+
+Once Mono is installed, packages `fsharp`, `gtk-sharp2`, and `glade-sharp2` are also required.
+
+**.NET**  
+This is changing at the moment (Feb 2021) as Microsoft consolidates the **.NET 5.0** platform, and work is under way to progress the dotdevelop code from the current **.NET Framework(s)** to a common **.NET Core** target.  Consequently, the **.NET** details may need to change at short notice. For now, get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux) or the AUR (https://aur.archlinux.org/packages/dotnet) for Arch. 
+
+Dotdevelop uses Github Actions to implement a Continuous Integration (CI) workflow, with each distribution needing its specific software requirements described in the monodevelop.yml file (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows).  Currently, this workflow is set up only for ubuntu-20.04, but it is intended that this will be extended, perhaps in a separate 'packaging' section, to the other distributions.    
+
+Until this time, the following detailed pages are provided for each distribution.  
 
  * [[Linux Mint (Ubuntu)]]  
 

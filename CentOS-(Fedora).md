@@ -1,6 +1,6 @@
 CentOS and Fedora are both derived from RedHat, and use the rpm type of package management.  Both are supported by the MonoProject and by dotnet directly.  A Fedora version (fedora 33) is used here, with the 'dnf' package manager.
 
-It's stating the obvious - but update all system packages before installing additional software  
+Update all system packages before installing additional software  
   `sudo dnf update`
 
 Next, install the Development Tools package group  
@@ -10,12 +10,12 @@ Also install cmake
   `sudo dnf install cmake`  
   
 ### Install mono ###    
-The stable release does not (yet) contain msbuild and Roslyn, so the preview-focal repo is needed  
-Go to the mono project preview download website (https://www.mono-project.com/download/preview)  
+The stable release now includes msbuild and Roslyn, so the preview-focal repo is no longer needed  
+Go to the mono project preview download website (https://www.mono-project.com/download/stable)  
 Follow the instructions given there __from a root shell__ (repeated here, but check for any changes)
 
     rpm --import "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF"  
-    su -c 'curl https://download.mono-project.com/repo/centos8-preview.repo | tee /etc/yum.repos.d/mono-centos8-preview.repo'  
+    su -c 'curl https://download.mono-project.com/repo/centos8-stable.repo | tee /etc/yum.repos.d/mono-centos8-stable.repo'  
     dnf update  
     dnf install mono-complete		// includes mono-msbuild and mono-roslyn (the Roslyn compiler)  
     
@@ -29,12 +29,12 @@ and msbuild reports:-
     Microsoft (R) Build Engine version 16.6.0 for Mono  
     Copyright (C) Microsoft Corporation. All rights reserved  
     
-Install NuGet package manager, fsharp,gtk-sharp2 and libglade2-devel (all of which have mono as a dependency)    
-    `dnf install nuget fsharp gtk-sharp2 libglade2-devel`  
+Install fsharp,gtk-sharp2 and libglade2-devel (all of which have mono as a dependency)    
+    `dnf install fsharp gtk-sharp2 libglade2-devel`  
    
 The dotdevelop `main` branch is the current working branch, and requires the dotnet platform in order to build it.  
  
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Jan 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version.  Edit the command line to version 3.1 before running the final install command:-  
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Feb 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version.  Edit the command line to version 3.1 before running the final install command:-  
    `sudo dnf install dotnet-sdk-3.1`  
 
 As a check, dotnet --info prints:-  
@@ -78,6 +78,9 @@ This should build with no errors, and dotdevelop can be run from the MonoDevelop
   
     cd dotdevelop/main   
     mono ./build/bin/MonoDevelop.exe --no-redirect  
+    
+There is still an issue with the Version Control.Git Extension, so disable this (Tools=>Extensions=>VersionControl=>Git support) until this is fixed  
+    
 
  
 

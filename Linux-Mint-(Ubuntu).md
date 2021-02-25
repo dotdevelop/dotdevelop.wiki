@@ -3,7 +3,7 @@
 Linux Mint is a popular Ubuntu derivative, but the following notes should apply to any Ubuntu (APT) distribution.
 A clean install to a virtual machine has been used (tested with both VirtualBox 6.1.16 and VMware 16.0.0)
 
-It's stating the obvious - but update all system packages before installing additional software  
+Update all system packages before installing additional software  
     `sudo apt-get upgrade`
 
 Now install the extra packages required for a DotDevelop build environment.
@@ -15,13 +15,13 @@ Additional developer packages are required as follows
    `sudo apt-get install git autotools-dev autoconf automake cmake intltool`
     
 ### Install mono ###    
-The stable release does not (yet) contain msbuild and Roslyn, so the preview-focal repo is needed  
-Go to the mono project preview download website (https://www.mono-project.com/download/preview)  
-Follow the instructions given there (repeated here, but check for any changes)
+The stable release now includes msbuild and Roslyn, so the preview-focal repo is no longer needed  
+Go to the mono project preview download website (https://www.mono-project.com/download/stable)  
+Follow the instructions given there (repeated here, but check for any changes)  
 
     sudo apt install gnupg ca-certificates  
     sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF  
-    echo "deb https://download.mono-project.com/repo/ubuntu preview-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-preview.list  
+    echo "deb https://download.mono-project.com/repo/ubuntu stable-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list  
     sudo apt update  
     sudo apt install mono-complete		// includes mono-msbuild and mono-roslyn (the Roslyn compiler)  
     
@@ -35,12 +35,12 @@ and msbuild reports:-
     Microsoft (R) Build Engine version 16.6.0 for Mono  
     Copyright (C) Microsoft Corporation. All rights reserved  
     
-Install NuGet package manager, fsharp,gtk-sharp2 and libglade2.0-cil-dev (all of which have mono as a dependency)    
-    `sudo apt-get install nuget fsharp gtk-sharp2 libglade2.0-cil-dev`  
+Install fsharp,gtk-sharp2 and libglade2.0-cil-dev (all of which have mono as a dependency)    
+    `sudo apt-get install fsharp gtk-sharp2 libglade2.0-cil-dev`  
    
 The dotdevelop `main` branch is the current working branch, and requires the dotnet platform in order to build it.  
   
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Jan 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version.  Edit the command line to version 3.1 before running the final install command:-  
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Feb 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version.  Edit the command line to version 3.1 before running the final install command:-  
    `sudo apt-get install -y dotnet-sdk-3.1`    
 
 As a check, dotnet --info prints:-  
@@ -85,5 +85,8 @@ This should build with no errors, and dotdevelop can be run from the MonoDevelop
   
     cd dotdevelop/main   
     mono ./build/bin/MonoDevelop.exe --no-redirect  
+    
+There is still an issue with the Version Control.Git Extension, so disable this (Tools=>Extensions=>VersionControl=>Git support) until this is fixed  
+
 
 

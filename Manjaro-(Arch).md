@@ -15,7 +15,7 @@ FSharp is needed, but is now only available from the Archlinux AUR (https://aur.
 Edit the 'msbuild-stable' dependency in PKGBUILD to 'msbuild' and install in the usual way  
   `sudo pacman -U fsharp-mono-bin-4.5.0-1-any.pkg.tar.zst`
 
-The dotdevelop build process also requires __dotnet__ to be installed.  Packages for dotnet are available in the AUR (https://aur.archlinux.org/packages/dotnet-host-bin) and are derived from the Microsoft releases. Currently (Jan 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version. For dotnet to work you need to EXPLICITLY install:-  
+The dotdevelop build process also requires __dotnet__ to be installed.  Packages for dotnet are available in the AUR (https://aur.archlinux.org/packages/dotnet-host-bin) and are derived from the Microsoft releases. Currently (Feb 2021) `dotdevelop` does not work with .Net 5.0, so use .Net 3.1 as the highest version. For dotnet to work you need to EXPLICITLY install:-  
 
     * ONE dotnet-host - highest version possible (Currently 3.1)  
     * ANY NUMBER of dotnet-runtimes (and their sdks afterwards if you want to build as well)  
@@ -75,4 +75,7 @@ This should build with no errors, and dotdevelop can be run from the MonoDevelop
 
     cd dotdevelop/main   
     mono ./build/bin/MonoDevelop.exe --no-redirect  
+    
+There is still an issue with the Version Control.Git Extension, so disable this (Tools=>Extensions=>VersionControl=>Git support) until this is fixed  
+    
 
