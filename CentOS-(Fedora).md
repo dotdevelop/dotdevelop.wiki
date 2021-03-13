@@ -79,8 +79,6 @@ This should build with no errors, and dotdevelop can be run from the MonoDevelop
     cd dotdevelop/main   
     mono ./build/bin/MonoDevelop.exe --no-redirect  
     
-There is still an issue with the Version Control.Git Extension, so disable this (Tools=>Extensions=>VersionControl=>Git support) until this is fixed  
-    
 
  
 
