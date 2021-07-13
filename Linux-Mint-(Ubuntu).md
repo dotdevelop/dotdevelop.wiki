@@ -1,7 +1,7 @@
 
 ### Linux Mint Setup
 Linux Mint is a popular Ubuntu derivative, but the following notes should apply to any Ubuntu (APT) distribution.
-A clean install to a virtual machine has been used (tested with both VirtualBox 6.1.16 and VMware 16.0.0)
+Mint is based on ububtu 21.04, but both ubuntu 20.04 LTS and ubuntu 21.04 have been tested. Clean (minimal) installations to both VirtualBox 6.1.16 and VMware 16.0.0 have been fully checked.
 
 Update all system packages before installing additional software  
     `sudo apt-get upgrade`
