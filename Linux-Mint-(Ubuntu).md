@@ -8,7 +8,7 @@ Update all system packages before installing additional software
 
 Now install the extra packages required for a DotDevelop build environment.
 
-Install the `build-essential` package  
+Install the `build-essential` and `git` packages  
    `sudo apt-get install build-essential`
   
 Additional developer packages are required as follows  
