@@ -15,18 +15,18 @@ They are generally bundled as a group:-  `build-essential` on ubuntu, `Developme
   
     
 **Mono and MSBuild**  
-The mono-project (www.mono-project.com/download/stable) has prebuilt packages for Mono for the first two platforms, whereas Arch has packages for `mono` and `mono-msbuild-sdk-resolver` in its official (extra) repositories.  
+The mono-project (www.mono-project.com/download/preview) has the latest prebuilt packages for Mono and MSBuild for the first two platforms, whereas Arch has packages for `mono` and `mono-msbuild-sdk-resolver` in its official (extra) repositories.  
 
 Once Mono is installed, packages `fsharp`, `gtk-sharp2`, and `glade-sharp2` are also required.
 
 **.NET**  
-This is changing at the moment (Jul 2021) as Microsoft consolidates the **.NET 5.0** platform, and work is under way to progress the dotdevelop code from the current **.NET Framework(s)** to a common **.NET Core** target.  Consequently, the **.NET** details may need to change at short notice. For now, get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux) or the AUR (https://aur.archlinux.org/packages/dotnet) for Arch. 
+This is changing at the moment (Sep 2021) as Microsoft consolidates the **.NET 5.0** platform, and work is under way to progress the dotdevelop code from the current **.NET Framework(s)** to a common **.NET Core** target.  Consequently, the **.NET** details may need to change at short notice. For now, get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux) or the AUR (https://aur.archlinux.org/packages/dotnet) for Arch. 
 
-Dotdevelop uses Github Actions to implement a Continuous Integration (CI) workflow, with each distribution needing its specific software requirements described in the monodevelop.yml file (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows).  Currently, this workflow is set up only for ubuntu-20.04, but it is intended that this will be extended, perhaps in a separate 'packaging' section, to the other distributions.    
+Dotdevelop uses Github Actions to implement a Continuous Integration (CI) workflow, so that any changes and PRs can be automatically tested using the actions in the monodevelop.yml file (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml).  Currently, this workflow is set up only for ubuntu-20.04 (LTS), but it is intended that this will be extended, perhaps in a separate 'packaging' section, to the other distributions.    
 
-Until this time, the following detailed pages are provided for each distribution.  
+Until this time, the following detailed pages are provided for setting up the build environment for each distribution.  
 
- * [[Linux Mint (Ubuntu)]]  
+ * [[Ubuntu (Debian)]]  
 
  * [[Manjaro (Arch)]]  
 
