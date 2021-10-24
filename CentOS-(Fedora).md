@@ -61,8 +61,8 @@ Install nuget, fsharp, gtk-sharp2 and libglade2-devel (all of which have mono as
 Install the Development Tools package group  
   `sudo dnf groupinstall "Development Tools" `
   
-Also install cmake  
-  `sudo dnf install cmake`  
+Also install automake and cmake  
+  `sudo dnf install automake cmake`  
 
 It should now be possible to build DotDevelop, so, for a 'clean' download and build of the `main` branch from GitHub, run the following script from a convenient directory  (eg `~/build`)  
   
