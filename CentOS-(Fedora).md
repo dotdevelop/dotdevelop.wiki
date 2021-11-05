@@ -5,15 +5,15 @@ Update all system packages before installing additional software
   
 Now install the extra packages required for a DotDevelop build environment.
 
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux). Select the architecture you need, and follow the instructions to install the current .NET SDK and Runtimes. Currently (Sep 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0. Consequently, use .Net 3.1 as the highest sdk version. Edit the command line to version 3.1 before running the final install command:-  
-
-  `sudo dnf install dotnet-sdk-3.1`
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux). Select the architecture you need, and follow the instructions to install the current .NET SDK and Runtimes. Currently (Nov 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0 except in certain circumstances. Consequently, install dotnet-sdk-5.0, but also install dotnet-sdk-3.1 as well. eg:-  
+    `sudo dnf install -y dotnet-sdk-5.0`   
+    `sudo dnf install -y dotnet-sdk-3.1`   
 
 As a check, `dotnet --info` prints:-
 
-    .NET Core SDK (reflecting any global.json):  
-    Version: 3.1.413  
-    Commit: 8387734958
+   .NET Core SDK (reflecting any global.json):  
+    Version: 5.0.206  
+    Commit: 0cf287db1b
 
     Runtime Environment:
      OS Name:     fedora
@@ -23,15 +23,16 @@ As a check, `dotnet --info` prints:-
      Base Path:   /usr/share/dotnet/sdk/3.1.413/
   
     Host (useful for support):
-      Version: 3.1.19
-      Commit:  aae002469c
+      Version: 5.0.9
+      Commit:  208e377a53
   
     .NET Core SDKs installed:
-      3.1.413 [/usr/share/dotnet/sdk]
+      3.1.118 [/usr/lib64/dotnet/sdk]
+      5.0.206 [/usr/lib64/dotnet/sdk]
    
     .NET Core runtimes installed:
-      Microsoft.AspNetCore.App 3.1.19 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 3.1.19 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.NetCore.App 3.1.18 [/usr/lib64/dotnet/shared/Microsoft.NetCore.App]
+      Microsoft.NETCore.App 5.0.9 [/usr/lib64/dotnet/shared/Microsoft.NETCore.App]
 
   
 ### Install mono ###  
@@ -47,7 +48,7 @@ Follow the instructions given there  __from a root shell__ (repeated here, but c
     
 mono --version now reports:-  
 
-    Mono JIT compiler version 6.12.0.154 (tarball Fri Sep  3 22:23:25 UTC 2021)  
+    Mono JIT compiler version 6.12.0.158 (tarball Thu Oct 7 17:35:58 UTC 2021)  
     Copyright (C) 2002-2014 Novell, Inc, Xamarin Inc and Contributors. www.mono-project.com  
   
 and msbuild -version reports:-  

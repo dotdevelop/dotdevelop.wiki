@@ -10,32 +10,34 @@ Update all system packages before installing additional software
 
 Now install the extra packages required for a DotDevelop build environment.  
 
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Sep 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0. Consequently, use .Net 3.1 as the highest sdk version.  Edit the command line to version 3.1 before running the final install command:-  
-   `sudo apt-get install -y dotnet-sdk-3.1`    
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Nov 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0 except in certain circumstances. Consequently, install dotnet-sdk-5.0 (as host), but also install dotnet-sdk-3.1 as well. eg:-  
+    `sudo apt-get install -y dotnet-sdk-5.0`   
+    `sudo apt-get install -y dotnet-sdk-3.1`   
 
 As a check, `dotnet --info` prints:-   
 
     .NET Core SDK (reflecting any global.json):
-     Version:   5.0.401
-     Commit:    4bef5f3dbf
+     Version:   5.0.402
+     Commit:    e9d3381880
 
     Runtime Environment:
      OS Name:     ubuntu
      OS Version:  20.04
      OS Platform: Linux
      RID:         ubuntu.20.04-x64
-     Base Path:   /usr/share/dotnet/sdk/5.0.401/
+     Base Path:   /usr/share/dotnet/sdk/5.0.402/
 
     Host (useful for support):
-      Version: 5.0.10
-      Commit:  e1825b4928
+      Version: 5.0.11
+      Commit:  f431858f8b
 
     .NET Core SDKs installed:
-      3.1.413 [/usr/share/dotnet/sdk]
+      3.1.414 [/usr/share/dotnet/sdk]
+      5.0.402 [/usr/share/dotnet/sdk]
 
     .NET Core runtimes installed:
-      Microsoft.AspNetCore.App 3.1.19 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 3.1.19 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.AspNetCore.App 3.1.20 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 3.1.20 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
 
 
  ### Install mono ###    

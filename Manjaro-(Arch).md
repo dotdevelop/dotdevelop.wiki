@@ -13,7 +13,7 @@ The dotdevelop build process requires __dotnet__ to be installed.  Packages for 
     * ONE dotnet-host - highest version possible (Currently 5.0.9)  
     * ANY NUMBER of dotnet-runtimes (and their sdks afterwards if you want to build as well)  
 
-Currently (Sep 2021) `dotdevelop` will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0.  Consequently, install dotnet-host-bin to get the latest host, but use .Net 3.1 as the highest version for the runtime and sdk.  
+Currently (Nov 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0 except in certain circumstances. Consequently, install dotnet-sdk-5.0 (as host), but also install dotnet-sdk-3.1 as well.  
 
 From the AUR, the latest (5.0) packages are `dotnet-host-bin`, `dotnet-runtime-bin`, and `dotnet-sdk-bin`.  
 The .Net 3.1 packages are `dotnet-runtime-3.1-bin`, `dotnet-sdk-3.1-bin` and `dotnet-targeting-pack-3.1-bin`  
@@ -21,15 +21,15 @@ The .Net 3.1 packages are `dotnet-runtime-3.1-bin`, `dotnet-sdk-3.1-bin` and `do
 Check:- `dotnet --info` reports
   
     .NET Core SDK (reflecting any global.json):
-     Version:   3.1.412
-     Commit:    751fd182ef
+     Version:   5.0.400
+     Commit:    d61950f9bf
 
     Runtime Environment:
      OS Name:     manjaro
      OS Version:  
      OS Platform: Linux
      RID:         linux-x64
-     Base Path:   /usr/share/dotnet/sdk/3.1.412/
+     Base Path:   /usr/share/dotnet/sdk/5.0.400/
 
     Host (useful for support):
       Version: 5.0.9
@@ -37,6 +37,7 @@ Check:- `dotnet --info` reports
 
     .NET Core SDKs installed:
       3.1.412 [/usr/share/dotnet/sdk]  
+      5.0.400 [/usr/share/dotnet/sdk]  
 
     .NET Core runtimes installed:
       Microsoft.NETCore.App 3.1.18 [/usr/share/dotnet/shared/Microsoft.NETCore.App]  
@@ -45,7 +46,7 @@ Check:- `dotnet --info` reports
 
 Install `mono-msbuild` and `mono-msbuild-sdkresolver` from the Official (Community) Repository. This also installs the Roslyn compiler (needed by the dotdevelop build scripts) into `/usr/lib/mono/msbuild/Current/bin/Roslyn`   
     
-NB The current version (16.10.1) of the Arch `mono-msbuild` package is broken.  See below for a patch to fix this.  
+NB The current version (16.10.1) of the Arch `mono-msbuild` package is broken.  See below for a temporary hack to fix this.  
 
 FSharp is now only available from the Archlinux AUR (https://aur.archlinux.org/packages/fsharp-mono-bin)  
 Edit the 'msbuild-stable' dependency in PKGBUILD to 'msbuild' and install in the usual way  
@@ -71,15 +72,7 @@ This builds with no errors, and dotdevelop can be run from the MonoDevelop.exe b
   
 **msbuild-16.10_fix**  
   
-The `System.Reflection.Metadata.dll` in the Arch package is outdated, and the latest 5.0.0.0 version is required.  Thanks to some forensic debugging work by the KSP-CKAN/CKAN team (see https://github.com/KSP-CKAN/CKAN/issues/3361) the following patch (many thanks, @HebaruSan et all) will extract that version from the debian package and copy it to `/usr/lib/mono/4.5` to fix this.  
-  
-    mkdir -p /tmp/mono-deb
-    cd /tmp/mono-deb
-    FILE=$(curl --silent https://download.mono-project.com/repo/ubuntu/dists/preview-focal/main/binary-amd64/Packages | grep -Po "(?<=Filename: ).+mono-roslyn.+\\.deb")
-    curl https://download.mono-project.com/repo/ubuntu/${FILE} > mono.deb
-    ar p mono.deb data.tar.xz | tar xJf -  ./usr/lib/mono/4.5/System.Reflection.Metadata.dll --strip-components 5
-    sudo mv /usr/lib/mono/4.5/System.Reflection.Metadata.dll /usr/lib/mono/4.5/System.Reflection.Metadata.dll_OLD
-    sudo cp System.Reflection.Metadata.dll /usr/lib/mono/4.5  
+Some of the components of the `mono-msbuild package` version 16.10.10 appear to be out of synchronism (see https://bugs.archlinux.org/task/71007).  The easiest way to fix this at present (Nov 2021) is to install `mono-msbuild` from the (Community) repo, *then* also install `mono-git` from the AUR (https://aur.archlinux.org/packages/mono-git/). Although the `mono-git` package says it is `mono-git-6.12.0.158` , `mono --version` shows 6.13.0 (!).  Hopefully the (Community) package will get updated to a later version before too long.
   
       
 
