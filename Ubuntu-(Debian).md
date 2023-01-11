@@ -84,5 +84,24 @@ a build of the current `main` branch of dotdevelop, run the following script fro
 This should build (with warnings but no errors), and dotdevelop can be run from the MonoDevelop.exe binary that is produced.  
   
     cd ~/build/dotdevelop/main  
-    mono ./build/bin/MonoDevelop.exe --no-redirect  
+    mono ./build/bin/MonoDevelop.exe --no-redirect 
+
+**Running DotDevelop with .NET6.0+ installed**
+
+With dotnet-sdk-6.0+ installed, the following error occurs:-  
+
+"MSB4236 WorkloadAutoImportPropsLocator could not be found".  
+
+This is described by  [this issue](https://github.com/dotnet/sdk/issues/17461) with the following workaround:-   
+
+Set the environment variable `MSBuildEnableWorkloadResolver=false` prior to starting monodevelop  
+
+eg, in a terminal, before starting dotdevelop as above...   
+  
+    export MSBuildEnableWorkloadResolver=false
+    mono ./main/build/bin/MonoDevelop.exe --no-redirect 
+
+
+  
+ 
   
