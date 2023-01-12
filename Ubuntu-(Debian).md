@@ -1,43 +1,56 @@
 
 ### Ubuntu/Debian/Mint Setup
-Ubuntu is one of the most popular Debian derivatives, but the following notes should apply to any APT-based distribution.  
-They have been tested on Debian 10, Debian 11, Ubuntu 20.04 (LTS), Ubuntu 21.04, and Linux Mint, using a minimal install in each case.  
+Ubuntu is one of the most popular Debian derivatives, but the following notes should apply to any APT-based distribution.  They have been tested on Debian 10, Debian 11, Ubuntu 20.04 (LTS), Ubuntu 21.04, and Linux Mint, using a minimal install in each case.  
 
-The instructions below follow the Continuous Integration (CI) workflow  (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml) which is based on Ubuntu 20.04 (LTS).  
+The instructions below follow the Continuous Integration (CI) workflow  (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml) which is based on Ubuntu 20.04 (LTS).  This is very silimar to another detailed document at [Building.md](https://github.com/dotdevelop/dotdevelop/Building.md)
 
 Update all system packages before installing additional software  
     `sudo apt-get upgrade`
 
 Now install the extra packages required for a DotDevelop build environment.  
 
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Nov 2021) dotdevelop will *build* with .Net 5.0 host, sdk and runtime installed, but will not run/debug user programs under .Net 5.0 except in certain circumstances. Consequently, install dotnet-sdk-5.0 (as host), but also install dotnet-sdk-3.1 as well. eg:-  
-    `sudo apt-get install -y dotnet-sdk-5.0`   
-    `sudo apt-get install -y dotnet-sdk-3.1`   
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Jan 2023) dotdevelop will build and run with up to net6.0 installed, so, for example (if all .netcore Sdks are required) -  
+
+    sudo apt-get install -y dotnet-sdk-6.0  
+    sudo apt-get install -y dotnet-sdk-5.0  
+    sudo apt-get install -y dotnet-sdk-3.1  
 
 As a check, `dotnet --info` prints:-   
 
-    .NET Core SDK (reflecting any global.json):
-     Version:   5.0.402
-     Commit:    e9d3381880
-
+    .NET SDK (reflecting any global.json):
+     Version:   6.0.403
+     Commit:    2bc18bf292
+    
     Runtime Environment:
      OS Name:     ubuntu
      OS Version:  20.04
      OS Platform: Linux
      RID:         ubuntu.20.04-x64
-     Base Path:   /usr/share/dotnet/sdk/5.0.402/
-
-    Host (useful for support):
-      Version: 5.0.11
-      Commit:  f431858f8b
-
-    .NET Core SDKs installed:
-      3.1.414 [/usr/share/dotnet/sdk]
-      5.0.402 [/usr/share/dotnet/sdk]
-
-    .NET Core runtimes installed:
-      Microsoft.AspNetCore.App 3.1.20 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 3.1.20 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+     Base Path:   /usr/share/dotnet/sdk/6.0.403/
+    
+    global.json file:
+      Not found
+    
+    Host:
+      Version:      6.0.11
+      Architecture: x64
+      Commit:       943474ca16
+    
+    .NET SDKs installed:
+      3.1.425 [/usr/share/dotnet/sdk]
+      5.0.408 [/usr/share/dotnet/sdk]
+      6.0.403 [/usr/share/dotnet/sdk]
+    
+    .NET runtimes installed:
+      Microsoft.AspNetCore.App 3.1.31 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.AspNetCore.App 5.0.17 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.AspNetCore.App 6.0.11 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 3.1.31 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.NETCore.App 5.0.17 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.NETCore.App 6.0.11 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+    
+    Download .NET:
+         https://aka.ms/dotnet-download
 
 
  ### Install mono ###    
