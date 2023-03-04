@@ -58,4 +58,5 @@ Although addins that do not follow these rules cannot be accepted into the MonoD
 
 Discussions on general improvements to dotdevelop are currently here:
 [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
+
 The goal of these discussions it to work out a roadmap for future development, and to give new contributors an idea of what we are working towards. We will update this wiki to include a roadmap soon when it is done and we begin development.
