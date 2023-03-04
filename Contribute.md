@@ -53,3 +53,9 @@ Code and libraries licensed under version 2 of the [LGPL](http://www.opensource.
 Code licensed under the [GPL](http://www.opensource.org/licenses/gpl-license.php) cannot be accepted.
 
 Although addins that do not follow these rules cannot be accepted into the MonoDevelop source repository, they can be hosted elsewhere. However, this generally means that they are much less likely to be maintained and distributed.
+
+### Discussions
+
+Discussions on general improvements to dotdevelop are currently here:
+[Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
+The goal of these discussions it to work out a roadmap for future development, and to give new contributors an idea of what we are working towards. We will update this wiki to include a roadmap soon when it is done and we begin development.
