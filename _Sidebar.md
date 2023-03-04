@@ -27,3 +27,6 @@
 **MonoDevelop Coding Guides**
   * [[UI code - Reference counting and you]]
   * [[Porting code to System.Memory]]
+
+**[Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
+
