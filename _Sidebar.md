@@ -3,6 +3,7 @@
 **[Contribute](https://github.com/dotdevelop/dotdevelop/wiki/Contribute)**
 
   * [Reporting Bugs](https://github.com/dotdevelop/dotdevelop/wiki/Reporting-Bugs)
+  * [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
 
 **Bulding and Running**
   * [Getting Started](https://github.com/dotdevelop/dotdevelop/wiki/Getting-Started)
@@ -28,5 +29,4 @@
   * [[UI code - Reference counting and you]]
   * [[Porting code to System.Memory]]
 
-**[Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
 
