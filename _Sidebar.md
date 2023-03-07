@@ -5,7 +5,8 @@
   * [Reporting Bugs](https://github.com/dotdevelop/dotdevelop/wiki/Reporting-Bugs)
   * [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
 
-**Bulding and Running**
+**Building and Running**
+  * [Setting up a Build Environment](https://github.com/dotdevelop/dotdevelop/wiki/Setting-up-a-Build-Environment)
   * [Getting Started](https://github.com/dotdevelop/dotdevelop/wiki/Getting-Started)
   * [Environment Variables](https://github.com/dotdevelop/dotdevelop/wiki/Environment-Variables)
   * [Building from Source](https://github.com/dotdevelop/dotdevelop/wiki/Building-from-Source)
