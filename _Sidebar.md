@@ -1,7 +1,7 @@
 **[Home](https://github.com/dotdevelop/dotdevelop/wiki)**
 
-**[Contribute](https://github.com/dotdevelop/dotdevelop/wiki/Contribute)**
-
+**Contributing**
+  * [Contribute](https://github.com/dotdevelop/dotdevelop/wiki/Contribute)**
   * [Reporting Bugs](https://github.com/dotdevelop/dotdevelop/wiki/Reporting-Bugs)
   * [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
 
