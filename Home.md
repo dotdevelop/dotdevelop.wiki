@@ -7,6 +7,8 @@ as well as guidelines for contributing and creating extensions.
 ### Contributing
 - [[Contribute]]
 - [[Reporting Bugs]]
+- [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
+
 
 ### Building and Running
 - [[Setting up a Build Environment]]
