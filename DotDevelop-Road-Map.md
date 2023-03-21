@@ -1,5 +1,7 @@
 ## DotDevelop Roadmap 2023
-  This is a suggestion for DotDevelop work in 2023.  Please add comments and ideas to the initial draft below.
+  This is a suggestion for DotDevelop work in 2023.  Please add comments and ideas to the initial draft below.  
+  
+Note: this duplicates Issue #109, and will be updated if that attracts any significant comments.
 
 ## Current Project Status (Mar 2023)
   
