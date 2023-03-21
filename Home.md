@@ -5,11 +5,9 @@ In this wiki you'll find information about the internals of dotdevelop <br>
 as well as guidelines for contributing and creating extensions.
 
 ### Contributing
-
+- [[DotDevelop Road Map]]
 - [[Contribute]]
 - [[Reporting Bugs]]
-- [Discussions](https://github.com/hwthomas/dotdevelop/discussions/1)
-
 
 ### Building and Running
 - [[Setting up a Build Environment]]
