@@ -2,14 +2,14 @@
 ### Ubuntu/Debian/Mint Setup
 Ubuntu is one of the most popular Debian derivatives, but the following notes should apply to any APT-based distribution.  They have been tested on Debian 10, Debian 11, Ubuntu 20.04 (LTS), Ubuntu 21.04, and Linux Mint, using a minimal install in each case.  
 
-The instructions below follow the Continuous Integration (CI) workflow  (https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml) which is based on Ubuntu 20.04 (LTS).  This is very silimar to another detailed document at [Building.md](https://github.com/dotdevelop/dotdevelop/Building.md)
+The instructions below follow the Continuous Integration (CI) [workflow](https://github.com/dotdevelop/dotdevelop/blob/main/.github/workflows/monodevelop.yml) which is based on Ubuntu 20.04 (LTS).  This is very similar to another detailed document at [Building.md](https://github.com/dotdevelop/dotdevelop/Building.md)
 
 Update all system packages before installing additional software  
     `sudo apt-get upgrade`
 
 Now install the extra packages required for a DotDevelop build environment.  
 
-Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Jan 2023) dotdevelop will build and run with up to net6.0 installed, so, for example (if all .netcore Sdks are required) -  
+Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  Select the architecture you need, and follow the instructions to  install the current .NET SDK and Runtimes.  Currently (Mar 2023) dotdevelop will build and run with up to net6.0 installed, so, for example (if all .netcore Sdks are required) -  
 
     sudo apt-get install -y dotnet-sdk-6.0  
     sudo apt-get install -y dotnet-sdk-5.0  
@@ -18,36 +18,36 @@ Get dotnet from (https://docs.microsoft.com/en-gb/dotnet/core/install/linux).  S
 As a check, `dotnet --info` prints:-   
 
     .NET SDK (reflecting any global.json):
-     Version:   6.0.403
-     Commit:    2bc18bf292
+     Version:   6.0.407
+     Commit:    d8659ea151
     
     Runtime Environment:
      OS Name:     ubuntu
      OS Version:  20.04
      OS Platform: Linux
      RID:         ubuntu.20.04-x64
-     Base Path:   /usr/share/dotnet/sdk/6.0.403/
+     Base Path:   /usr/share/dotnet/sdk/6.0.407/
     
     global.json file:
       Not found
     
     Host:
-      Version:      6.0.11
+      Version:      6.0.15
       Architecture: x64
-      Commit:       943474ca16
+      Commit:       5edef4b20b
     
     .NET SDKs installed:
-      3.1.425 [/usr/share/dotnet/sdk]
+      3.1.426 [/usr/share/dotnet/sdk]
       5.0.408 [/usr/share/dotnet/sdk]
-      6.0.403 [/usr/share/dotnet/sdk]
+      6.0.407 [/usr/share/dotnet/sdk]
     
     .NET runtimes installed:
-      Microsoft.AspNetCore.App 3.1.31 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.AspNetCore.App 3.1.32 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
       Microsoft.AspNetCore.App 5.0.17 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.AspNetCore.App 6.0.11 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
-      Microsoft.NETCore.App 3.1.31 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.AspNetCore.App 6.0.15 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+      Microsoft.NETCore.App 3.1.32 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
       Microsoft.NETCore.App 5.0.17 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
-      Microsoft.NETCore.App 6.0.11 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+      Microsoft.NETCore.App 6.0.15 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
     
     Download .NET:
          https://aka.ms/dotnet-download
@@ -66,7 +66,7 @@ Follow the instructions given there (repeated here, but check for any recent cha
     
 mono --version now reports:-  
 
-    Mono JIT compiler version 6.12.0.147 (tarball Wed July 14 08:46:29 UTC 2021)  
+    Mono JIT compiler version 6.12.0.182 (tarball Tue Jun 14 22:35:00 UTC 2022)  
     Copyright (C) 2002-2014 Novell, Inc, Xamarin Inc and Contributors. www.mono-project.com  
   
 and msbuild -version reports:-  
