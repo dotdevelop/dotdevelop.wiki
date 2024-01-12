@@ -21,6 +21,9 @@ Note: this duplicates Issue [#109](https://github.com/dotdevelop/dotdevelop/issu
  -  some of the existing GUI code uses Xwt, which runs as a 'Guest', so Gtk3 and Xwt (with Gtk3 backend) can still co-exist initially
  -  should Xwt be retained at all in the long term?
  -  until the conversion to Gtk3 is complete, the User Interface should remain as it is
+    - There is an ongoing effort by MakiWolf to do this, a decision was made to use his fork until
+      any regression is worked out, after which it will be merged into main. Any work done on the GTK3
+      upgrade should make a pr to his fork: [MakiWolf's fork](https://github.com/MakiWolf/dotdevelop/tree/hackweek2nugetgtk)
 
 ### 3 - Update to latest versions of submodules and replace with nuget packages where possible
 
